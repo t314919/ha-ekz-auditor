@@ -17,7 +17,8 @@
     },
     "error": {
       "invalid_installation": "Wähle eine verfügbare Verbrauchsstelle.",
-      "invalid_statistic": "Verwende eine sensor.- oder ekz_ha:-Statistik-ID."
+      "invalid_statistic": "Verwende eine sensor.- oder ekz_ha:-Statistik-ID.",
+      "retention_too_short": "Die Aufbewahrung muss mindestens das Prüffenster abdecken."
     }
   },
   "entity": {
@@ -87,7 +88,50 @@
       },
       "audited_days": {
         "name": "Tage im Prüfverlauf"
+      },
+      "configuration": {
+        "name": "Konfiguration"
+      },
+      "backfill_status": {
+        "name": "Historische Prüfung",
+        "state": {
+          "idle": "Bereit",
+          "running": "Läuft",
+          "completed": "Abgeschlossen",
+          "failed": "Fehlgeschlagen",
+          "cancelled": "Abgebrochen"
+        }
+      },
+      "backfill_completed": {
+        "name": "Historisch geprüfte Tage"
+      },
+      "backfill_total": {
+        "name": "Historisch angeforderte Tage"
       }
+    },
+    "button": {
+      "refresh": {
+        "name": "Jetzt prüfen"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Audit konfigurieren",
+        "description": "Änderungen laden die Integration neu. Die Historie bleibt innerhalb der Aufbewahrungsfrist erhalten. Ein leeres Statistikfeld deaktiviert den Recorder-Vergleich.",
+        "data": {
+          "statistic_id": "Verbrauchsstatistik-ID (optional)",
+          "refresh_hours": "Aktualisierungsintervall (Stunden)",
+          "window_days": "Prüffenster (Tage)",
+          "publication_lag_days": "Publikationsverzögerung (Tage)",
+          "retention_days": "Aufbewahrung (Tage)"
+        }
+      }
+    },
+    "error": {
+      "invalid_statistic": "Verwende eine sensor.- oder ekz_ha:-Statistik-ID.",
+      "retention_too_short": "Die Aufbewahrung muss mindestens das Prüffenster abdecken."
     }
   }
 }

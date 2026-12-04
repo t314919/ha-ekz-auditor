@@ -7,7 +7,7 @@ from homeassistant.const import EntityCategory, UnitOfEnergy
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DEFAULTS, DOMAIN, VERSION
 
 
 def status(key, options):
@@ -21,6 +21,12 @@ def status(key, options):
 
 
 DESCRIPTIONS = (
+    SensorEntityDescription(
+        key="configuration",
+        translation_key="configuration",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    status("backfill_status", "idle running completed failed cancelled"),
     status("audit_status", "match mismatch incomplete"),
     status(
         "statistics_status",
@@ -65,6 +71,8 @@ DESCRIPTIONS = (
             "mismatched_hours",
             "mismatch_days",
             "audited_days",
+            "backfill_completed",
+            "backfill_total",
         )
     ),
 )
@@ -90,11 +98,27 @@ class AuditSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
-        return {"audit_key": self.entity_description.key}
+        attributes = {"audit_key": self.entity_description.key}
+        if self.entity_description.key == "configuration":
+            attributes.update({key: self.coordinator.settings[key] for key in DEFAULTS})
+            earliest, latest = self.coordinator.retained_range()
+            attributes.update(
+                earliest_backfill_date=earliest.isoformat(),
+                latest_backfill_date=latest.isoformat(),
+            )
+        if self.entity_description.key == "statistics_status":
+            latest = self.coordinator.snapshot.get("latest")
+            row = self.coordinator.snapshot.get("days", {}).get(latest, {})
+            attributes.update(
+                statistic_id=row.get("statistic_id"), checked_at=row.get("checked_at")
+            )
+        return attributes
 
     @property
     def native_value(self):
         key = self.entity_description.key
+        if key == "configuration":
+            return VERSION
         value = self.coordinator.data.get(key)
         if value is not None and key == "audit_date":
             return date.fromisoformat(value)

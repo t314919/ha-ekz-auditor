@@ -17,7 +17,8 @@
     },
     "error": {
       "invalid_installation": "Choose an available installation.",
-      "invalid_statistic": "Use a sensor. or ekz_ha: statistic ID."
+      "invalid_statistic": "Use a sensor. or ekz_ha: statistic ID.",
+      "retention_too_short": "Retention must cover at least the rolling audit window."
     }
   },
   "entity": {
@@ -87,7 +88,50 @@
       },
       "audited_days": {
         "name": "Days in audit history"
+      },
+      "configuration": {
+        "name": "Configuration"
+      },
+      "backfill_status": {
+        "name": "Backfill status",
+        "state": {
+          "idle": "Idle",
+          "running": "Running",
+          "completed": "Completed",
+          "failed": "Failed",
+          "cancelled": "Cancelled"
+        }
+      },
+      "backfill_completed": {
+        "name": "Backfill completed days"
+      },
+      "backfill_total": {
+        "name": "Backfill requested days"
       }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh audit"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure audit",
+        "description": "Changes reload the integration. History within retention is preserved. Clear the statistic field to disable the Recorder check.",
+        "data": {
+          "statistic_id": "Consumption statistic ID (optional)",
+          "refresh_hours": "Refresh interval (hours)",
+          "window_days": "Rolling audit window (days)",
+          "publication_lag_days": "Publication delay (days)",
+          "retention_days": "History retention (days)"
+        }
+      }
+    },
+    "error": {
+      "invalid_statistic": "Use a sensor. or ekz_ha: statistic ID.",
+      "retention_too_short": "Retention must cover at least the rolling audit window."
     }
   }
 }

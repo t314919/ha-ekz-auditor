@@ -34,6 +34,24 @@ views:
           **{{ entity.name }}** · {{ states(entity.entity_id, with_unit=True) }}
 
           {% endfor %}
+          {% for entity in entities if device_id(entity.entity_id) == device and entity.attributes.audit_key | default('') == 'configuration' %}
+          **Active settings**
+
+          Recorder: {{ entity.attributes.statistic_id or 'Not configured' }}
+
+          Refresh: {{ entity.attributes.refresh_hours }} h · Window: {{ entity.attributes.window_days }} days · Publication delay: {{ entity.attributes.publication_lag_days }} days · Retention: {{ entity.attributes.retention_days }} days
+
+          Backfill limits: {{ entity.attributes.earliest_backfill_date }} – {{ entity.attributes.latest_backfill_date }} (inclusive, Europe/Zurich)
+
+          {% endfor %}
           {% else %}
           Add an EKZ Auditor integration to see audit results here.
           {% endfor %}
+      - type: markdown
+        title: Audit controls
+        content: |
+          Change settings under **Settings → Devices & services → EKZ Auditor → Configure**.
+
+          Use **Refresh audit** on the device page, or run `ekz_audit.refresh` under **Developer tools → Actions**.
+
+          Run `ekz_audit.backfill` with inclusive `start_date` and `end_date` within the limits above. If multiple audits are loaded, select the audit entry.

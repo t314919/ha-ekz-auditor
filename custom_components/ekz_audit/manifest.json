@@ -13,6 +13,6 @@
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "requirements": [],
-  "version": "0.1.1",
+  "version": "0.1.2",
   "issue_tracker": "https://github.com/t314919/ha-ekz-auditor/issues"
 }

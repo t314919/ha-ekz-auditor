@@ -1,0 +1,30 @@
+refresh:
+  name: Refresh audit
+  description: Recheck the configured rolling window without changing source statistics.
+  fields:
+    entry_id:
+      name: Audit entry
+      description: Required if more than one audit is loaded.
+      selector:
+        config_entry:
+          integration: ekz_audit
+backfill:
+  name: Backfill audit history
+  description: Audit an inclusive Swiss date range within retention and publication limits. Saves seven-day batches; already completed batches survive a later failure.
+  fields:
+    entry_id:
+      name: Audit entry
+      description: Required if more than one audit is loaded.
+      selector:
+        config_entry:
+          integration: ekz_audit
+    start_date:
+      name: Start date
+      required: true
+      selector:
+        date:
+    end_date:
+      name: End date
+      required: true
+      selector:
+        date:

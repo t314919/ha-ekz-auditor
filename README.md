@@ -2,7 +2,7 @@
 
 EKZ Auditor (`ekz_audit`) compares daily consumption from the myEKZ meter service with the corresponding quarter-hour load profile. It can also compare those observations with an existing Home Assistant consumption statistic. It complements `ekz_ha` and can run alongside `ekz_tariffs`. This independent project is unaffiliated with EKZ.
 
-## What works in v0.1.0
+## What works in v0.1
 
 - UI setup using one consumption installation exposed by the already configured `ekz_ha` integration. Each installation can have one audit.
 - Read-only comparison of the daily meter series (`PK_VERB_TAG_METER`) and quarter-hour series (`PK_VERB_15MIN`). Missing, duplicated, non-finite, negative or non-valid observations cannot establish a matching result. A complete profile has 92, 96 or 100 aligned quarters in `Europe/Zurich`.
@@ -14,10 +14,10 @@ The auditor does not import, repair, purge or reset existing statistics. It publ
 
 ## Requirements and installation
 
-- Home Assistant 2026.12.0 is the minimum configured in HACS and the version used for the local integration tests.
+- Home Assistant 2026.11.0 or newer. The test suite runs on 2026.11.0 and 2026.12.0.
 - A loaded [`ekz_ha` installation](https://github.com/dmoo500/ekz-ha) with myEKZ access. The bridge was checked against [dmoo500/ekz-ha at commit `1879387`](https://github.com/dmoo500/ekz-ha/tree/187938773f904e6f4d54fb56713a59ac4bb7321c), whose manifest identifies it as 0.3.1. Forks or releases exposing different client or lock interfaces may need an adapter. Live myEKZ login and responses were not exercised by the offline tests.
 
-1. **HACS**. Add this repository URL under HACS → Custom repositories, select **Integration**, install **EKZ Auditor**, then restart Home Assistant. Alternatively, copy `custom_components/ekz_audit` into the HA config directory’s `custom_components` and restart.
+1. **Marketplace**. Open **Settings → Marketplace → Add from link**, add this repository’s GitHub URL and connect GitHub if prompted. Install **EKZ Auditor** and restart Home Assistant. Alternatively, copy `custom_components/ekz_audit` into the HA config directory’s `custom_components` and restart.
 2. **Home Assistant**. Go to **Settings → Devices & services → Add integration → EKZ Auditor**. Choose a consumption installation from the list. The auditor uses the upstream client’s existing authentication. It never asks for a password or authenticator secret.
 3. **Optional Recorder check**. Enter the Statistic ID for **actual electricity consumption for that same meter**, as shown in **Developer tools → Statistics**. The current upstream uses IDs of the form `ekz_ha:electricity_consumption_<installation>`. Legacy `sensor.<object_id>` statistics are also accepted. Choose a cumulative energy series in compatible units, such as Wh or kWh. The audit cannot infer whether a manually selected series belongs to the meter. Leave the field empty for the EKZ-only audit. To change the selected statistic, remove and re-add the audit entry. That clears its local snapshot.
 
@@ -44,7 +44,7 @@ Use Python 3.14. Tests run against a temporary Home Assistant configuration with
 ```sh
 python3.14 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements-test.txt
+python -m pip install -r requirements-test.txt "homeassistant==2026.11.0"
 ruff check .
 ruff format --check .
 python -m unittest discover -s tests -v

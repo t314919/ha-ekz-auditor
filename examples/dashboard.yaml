@@ -1,0 +1,39 @@
+title: EKZ Auditor
+views:
+  - title: Energy & Costs
+    path: energy-costs
+    icon: mdi:lightning-bolt
+    cards:
+      - type: markdown
+        title: Daily electricity consumption
+        content: |
+          {% set keys = ['audit_date', 'daily_meter', 'load_profile', 'recorded_energy'] %}
+          {% set entities = expand(integration_entities('ekz_audit')) | list %}
+          {% for device in entities | map(attribute='entity_id') | map('device_id') | reject('none') | unique %}
+          **{{ device_attr(device, 'name_by_user') or device_attr(device, 'name') }}**
+
+          {% for entity in entities if device_id(entity.entity_id) == device and entity.attributes.audit_key | default('') in keys %}
+          **{{ entity.name }}** · {{ states(entity.entity_id, with_unit=True) }}
+
+          {% endfor %}
+          {% else %}
+          Add an EKZ Auditor integration to show consumption for your meter.
+          {% endfor %}
+  - title: Data Quality & Audit
+    path: data-quality
+    icon: mdi:clipboard-check-outline
+    cards:
+      - type: markdown
+        title: Audit results
+        content: |
+          {% set entities = expand(integration_entities('ekz_audit')) | list %}
+          {% for device in entities | map(attribute='entity_id') | map('device_id') | reject('none') | unique %}
+          **{{ device_attr(device, 'name_by_user') or device_attr(device, 'name') }}**
+
+          {% for entity in entities if device_id(entity.entity_id) == device and entity.attributes.audit_key | default('') %}
+          **{{ entity.name }}** · {{ states(entity.entity_id, with_unit=True) }}
+
+          {% endfor %}
+          {% else %}
+          Add an EKZ Auditor integration to see audit results here.
+          {% endfor %}

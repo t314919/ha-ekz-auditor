@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EKZ Auditor einrichten",
+        "description": "Wähle eine Verbrauchsstelle aus der geladenen EKZ-Integration. Recorder ist optional.",
+        "data": {
+          "installation": "Verbrauchsstelle",
+          "statistic_id": "Verbrauchsstatistik-ID (optional)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Diese Verbrauchsstelle wird bereits geprüft.",
+      "source_unavailable": "Eine kompatible EKZ-Integration (ekz_ha) muss geladen sein.",
+      "no_installations": "Die EKZ-Integration meldet keine Verbrauchsstellen."
+    },
+    "error": {
+      "invalid_installation": "Wähle eine verfügbare Verbrauchsstelle.",
+      "invalid_statistic": "Verwende eine sensor.- oder ekz_ha:-Statistik-ID."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "audit_status": {
+        "name": "Zählerabgleich",
+        "state": {
+          "match": "Stimmt überein",
+          "mismatch": "Abweichung",
+          "incomplete": "Unvollständig"
+        }
+      },
+      "statistics_status": {
+        "name": "Recorder-Abgleich",
+        "state": {
+          "match": "Stimmt überein",
+          "mismatch": "Abweichung",
+          "incomplete": "Unvollständig",
+          "not_configured": "Nicht eingerichtet",
+          "unavailable": "Nicht verfügbar",
+          "daily_total_match": "Tagessumme stimmt überein",
+          "daily_total_mismatch": "Tagessumme weicht ab"
+        }
+      },
+      "refresh_status": {
+        "name": "Aktualisierungsstatus",
+        "state": {
+          "waiting": "Wartet auf Systemstart",
+          "current": "Aktuell",
+          "source_unavailable": "EKZ-Quelle nicht verfügbar",
+          "source_error": "EKZ-Abruf fehlgeschlagen",
+          "storage_error": "Speichern fehlgeschlagen"
+        }
+      },
+      "audit_date": {
+        "name": "Prüfdatum"
+      },
+      "last_success": {
+        "name": "Letzte erfolgreiche Aktualisierung"
+      },
+      "daily_meter": {
+        "name": "Tageszählerwert"
+      },
+      "load_profile": {
+        "name": "Lastprofilsumme"
+      },
+      "meter_difference": {
+        "name": "Zähler minus Lastprofil"
+      },
+      "recorded_energy": {
+        "name": "Recorder-Summe"
+      },
+      "statistics_difference": {
+        "name": "Recorder-Abweichung"
+      },
+      "missing_intervals": {
+        "name": "Fehlende Intervalle"
+      },
+      "expected_intervals": {
+        "name": "Erwartete Intervalle"
+      },
+      "mismatched_hours": {
+        "name": "Abweichende Stunden"
+      },
+      "mismatch_days": {
+        "name": "Tage mit Zählerabweichung"
+      },
+      "audited_days": {
+        "name": "Tage im Prüfverlauf"
+      }
+    }
+  }
+}

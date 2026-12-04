@@ -1,0 +1,5 @@
+# Security
+
+Report security issues privately through the repository’s Security tab using **Report a vulnerability** if available. If the private reporting option is unavailable, use a maintainer’s private contact channel listed on their GitHub profile. Avoid posting vulnerability details, credentials, identifiers or live consumption values in public issues. Provide the auditor, HA and upstream integration versions, and reproduction steps using synthetic values.
+
+The auditor makes two read requests per configured installation per scheduled audit through the existing EKZ client. It uses the inspected upstream import lock to avoid concurrent login with the importer. It does not create a separate login, extract secrets, bypass MFA, close the borrowed session, offer a public endpoint or register any statistic-writing action. The upstream bridge is a private implementation interface and rejects incompatible clients or locks. HA custom components execute in the same process with HA privileges, so use trusted builds of both integrations.

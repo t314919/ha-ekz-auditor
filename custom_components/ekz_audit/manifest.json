@@ -1,0 +1,16 @@
+{
+  "domain": "ekz_audit",
+  "name": "EKZ Auditor",
+  "after_dependencies": [
+    "ekz_ha",
+    "recorder"
+  ],
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/search?q=ha-ekz-auditor&type=repositories",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/search?q=ha-ekz-auditor&type=repositories"
+}

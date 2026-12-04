@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up EKZ Auditor",
+        "description": "Choose a consumption installation from the loaded EKZ integration. Recorder is optional.",
+        "data": {
+          "installation": "Consumption installation",
+          "statistic_id": "Consumption statistic ID (optional)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This installation is already being audited.",
+      "source_unavailable": "A compatible EKZ integration (ekz_ha) must be loaded.",
+      "no_installations": "The EKZ integration reports no consumption installations."
+    },
+    "error": {
+      "invalid_installation": "Choose an available installation.",
+      "invalid_statistic": "Use a sensor. or ekz_ha: statistic ID."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "audit_status": {
+        "name": "Meter audit",
+        "state": {
+          "match": "Match",
+          "mismatch": "Mismatch",
+          "incomplete": "Incomplete"
+        }
+      },
+      "statistics_status": {
+        "name": "Recorder audit",
+        "state": {
+          "match": "Match",
+          "mismatch": "Mismatch",
+          "incomplete": "Incomplete",
+          "not_configured": "Not configured",
+          "unavailable": "Unavailable",
+          "daily_total_match": "Daily total match",
+          "daily_total_mismatch": "Daily total mismatch"
+        }
+      },
+      "refresh_status": {
+        "name": "Refresh status",
+        "state": {
+          "waiting": "Waiting",
+          "current": "Current",
+          "source_unavailable": "Source unavailable",
+          "source_error": "Source error",
+          "storage_error": "Storage error"
+        }
+      },
+      "audit_date": {
+        "name": "Audit date"
+      },
+      "last_success": {
+        "name": "Last successful refresh"
+      },
+      "daily_meter": {
+        "name": "Daily meter total"
+      },
+      "load_profile": {
+        "name": "Load profile total"
+      },
+      "meter_difference": {
+        "name": "Meter minus load profile"
+      },
+      "recorded_energy": {
+        "name": "Recorder total"
+      },
+      "statistics_difference": {
+        "name": "Recorder difference"
+      },
+      "missing_intervals": {
+        "name": "Missing intervals"
+      },
+      "expected_intervals": {
+        "name": "Expected intervals"
+      },
+      "mismatched_hours": {
+        "name": "Mismatched hours"
+      },
+      "mismatch_days": {
+        "name": "Days with meter mismatch"
+      },
+      "audited_days": {
+        "name": "Days in audit history"
+      }
+    }
+  }
+}

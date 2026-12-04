@@ -5,12 +5,14 @@
     "ekz_ha",
     "recorder"
   ],
-  "codeowners": [],
+  "codeowners": [
+    "@t314919"
+  ],
   "config_flow": true,
-  "documentation": "https://github.com/search?q=ha-ekz-auditor&type=repositories",
+  "documentation": "https://github.com/t314919/ha-ekz-auditor#readme",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "requirements": [],
   "version": "0.1.0",
-  "issue_tracker": "https://github.com/search?q=ha-ekz-auditor&type=repositories"
+  "issue_tracker": "https://github.com/t314919/ha-ekz-auditor/issues"
 }
